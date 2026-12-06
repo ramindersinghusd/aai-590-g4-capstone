@@ -1,0 +1,43 @@
+apu:
+  batch_size: 32
+  epochs: 6
+  img_size: 128
+  lr: 0.001
+device: cpu
+fusion:
+  apu_violation_threshold: 0.75
+  collision_distance_m: 15.0
+  delay_risk_threshold_min: 10
+lidar:
+  batch_size: 16
+  epochs: 8
+  in_channels: 4
+  lr: 0.001
+  n_points: 1024
+  num_classes: 4
+paths:
+  checkpoint_dir: checkpoints
+rgb:
+  batch_size: 16
+  epochs: 8
+  img_size: 224
+  lr: 0.001
+  num_classes: 4
+seed: 42
+synthetic:
+  n_lidar_train: 800
+  n_lidar_val: 200
+  n_rgb_train: 800
+  n_rgb_val: 200
+  n_thermal_train: 2000
+  n_thermal_val: 500
+  n_turnaround_train: 2000
+  n_turnaround_val: 500
+turnaround:
+  batch_size: 32
+  epochs: 12
+  hidden: 64
+  lr: 0.001
+  n_milestones: 8
+  n_static: 5
+  seq_len: 10

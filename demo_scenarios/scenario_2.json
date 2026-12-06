@@ -1,0 +1,331 @@
+{
+  "title": "A bay conflict caught early",
+  "turn": "SEA-20251027T143148-N376AA",
+  "next_turn": "SEA-20251027T154842-N113AA",
+  "context": "AA A321 on stand D01, in-block 07:31, scheduled off-block 08:31; next AA A321 planned on the same stand, in-block 08:48. Disruption: fuel_late",
+  "steps": [
+    {
+      "request": {
+        "turn_id": "SEA-20251027T143148-N376AA",
+        "stand_id": "D01",
+        "airline": "AA",
+        "aircraft_family": "A321",
+        "sibt_utc": "2025-10-27 14:29:00+00:00",
+        "aibt_utc": "2025-10-27 14:31:48+00:00",
+        "sobt_utc": "2025-10-27 15:31:00+00:00",
+        "pax_out_est": 181,
+        "bags_in_est": 99,
+        "bags_out_est": 127,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 6.3
+        },
+        "milestone": "t0",
+        "minutes_since_in_block": 0.0,
+        "process_times_min": {}
+      },
+      "expected_response": {
+        "milestone": "t0",
+        "remaining_min": {
+          "q10": 51.4,
+          "q50": 63.5,
+          "q90": 72.6
+        },
+        "tobt_local": "08:35",
+        "tobt_interval_local": [
+          "08:23",
+          "08:44"
+        ],
+        "psrt_local": "08:43",
+        "catboost_gh_min": 64.0,
+        "top_reasons": [
+          "bags to load (+3.2 min)",
+          "time to scheduled off-block (-3.0 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal",
+        "next_turn": "SEA-20251027T154842-N113AA",
+        "next_eibt_local": "08:48",
+        "conflict_probability": 0.46,
+        "lead_min": 76.9,
+        "alert": false
+      },
+      "text_view": "07:31 t0 (in-block): handling ends about 08:35 (80%: 08:23 to 08:44); stand free about 08:43. Why: bags to load (+3.2 min), time to scheduled off-block (-3.0 min). Conflict with AA A321 due 08:48: probability 46%."
+    },
+    {
+      "request": {
+        "turn_id": "SEA-20251027T143148-N376AA",
+        "stand_id": "D01",
+        "airline": "AA",
+        "aircraft_family": "A321",
+        "sibt_utc": "2025-10-27 14:29:00+00:00",
+        "aibt_utc": "2025-10-27 14:31:48+00:00",
+        "sobt_utc": "2025-10-27 15:31:00+00:00",
+        "pax_out_est": 181,
+        "bags_in_est": 99,
+        "bags_out_est": 127,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 6.3
+        },
+        "milestone": "t1",
+        "minutes_since_in_block": 23.6,
+        "process_times_min": {
+          "deplaning_e": 20.4,
+          "unloading_e": 23.6
+        }
+      },
+      "expected_response": {
+        "milestone": "t1",
+        "remaining_min": {
+          "q10": 37.9,
+          "q50": 44.4,
+          "q90": 56.7
+        },
+        "tobt_local": "08:39",
+        "tobt_interval_local": [
+          "08:33",
+          "08:52"
+        ],
+        "psrt_local": "08:47",
+        "catboost_gh_min": 74.8,
+        "top_reasons": [
+          "deplaning end (+5.3 min)",
+          "minutes since in-block (+3.9 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal",
+        "next_turn": "SEA-20251027T154842-N113AA",
+        "next_eibt_local": "08:48",
+        "conflict_probability": 0.8,
+        "lead_min": 53.3,
+        "alert": true
+      },
+      "text_view": "07:55 t1 (deplaning and unloading done): handling ends about 08:39 (80%: 08:33 to 08:52); stand free about 08:47. Why: deplaning end (+5.3 min), minutes since in-block (+3.9 min). Conflict with AA A321 due 08:48: probability 80%, ALERT with 53 min to act."
+    },
+    {
+      "request": {
+        "turn_id": "SEA-20251027T143148-N376AA",
+        "stand_id": "D01",
+        "airline": "AA",
+        "aircraft_family": "A321",
+        "sibt_utc": "2025-10-27 14:29:00+00:00",
+        "aibt_utc": "2025-10-27 14:31:48+00:00",
+        "sobt_utc": "2025-10-27 15:31:00+00:00",
+        "pax_out_est": 181,
+        "bags_in_est": 99,
+        "bags_out_est": 127,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 6.3
+        },
+        "milestone": "t2",
+        "minutes_since_in_block": 39.5,
+        "process_times_min": {
+          "deplaning_e": 20.4,
+          "unloading_e": 23.6,
+          "refueling_s": 39.5
+        }
+      },
+      "expected_response": {
+        "milestone": "t2",
+        "remaining_min": {
+          "q10": 31.5,
+          "q50": 42.6,
+          "q90": 58.7
+        },
+        "tobt_local": "08:53",
+        "tobt_interval_local": [
+          "08:42",
+          "09:09"
+        ],
+        "psrt_local": "09:01",
+        "catboost_gh_min": 84.9,
+        "top_reasons": [
+          "minutes since in-block (+7.8 min)",
+          "refuelling start (+7.2 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal",
+        "next_turn": "SEA-20251027T154842-N113AA",
+        "next_eibt_local": "08:48",
+        "conflict_probability": 0.98,
+        "lead_min": 37.4,
+        "alert": true
+      },
+      "text_view": "08:11 t2 (refuelling started): handling ends about 08:53 (80%: 08:42 to 09:09); stand free about 09:01. Why: minutes since in-block (+7.8 min), refuelling start (+7.2 min). Conflict with AA A321 due 08:48: probability 98%, ALERT with 37 min to act."
+    },
+    {
+      "request": {
+        "turn_id": "SEA-20251027T143148-N376AA",
+        "stand_id": "D01",
+        "airline": "AA",
+        "aircraft_family": "A321",
+        "sibt_utc": "2025-10-27 14:29:00+00:00",
+        "aibt_utc": "2025-10-27 14:31:48+00:00",
+        "sobt_utc": "2025-10-27 15:31:00+00:00",
+        "pax_out_est": 181,
+        "bags_in_est": 99,
+        "bags_out_est": 127,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 6.3
+        },
+        "milestone": "t3",
+        "minutes_since_in_block": 53.2,
+        "process_times_min": {
+          "deplaning_e": 20.4,
+          "unloading_e": 23.6,
+          "refueling_e": 53.2,
+          "loading_s": 29.2
+        }
+      },
+      "expected_response": {
+        "milestone": "t3",
+        "remaining_min": {
+          "q10": 17.6,
+          "q50": 28.0,
+          "q90": 45.5
+        },
+        "tobt_local": "08:52",
+        "tobt_interval_local": [
+          "08:42",
+          "09:10"
+        ],
+        "psrt_local": "09:00",
+        "catboost_gh_min": 90.3,
+        "top_reasons": [
+          "minutes since in-block (+11.9 min)",
+          "deplaning end (+6.1 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal",
+        "next_turn": "SEA-20251027T154842-N113AA",
+        "next_eibt_local": "08:48",
+        "conflict_probability": 0.98,
+        "lead_min": 23.7,
+        "alert": true
+      },
+      "text_view": "08:25 t3 (loading started, refuelling done): handling ends about 08:52 (80%: 08:42 to 09:10); stand free about 09:00. Why: minutes since in-block (+11.9 min), deplaning end (+6.1 min). Conflict with AA A321 due 08:48: probability 98%, ALERT with 24 min to act."
+    },
+    {
+      "request": {
+        "turn_id": "SEA-20251027T143148-N376AA",
+        "stand_id": "D01",
+        "airline": "AA",
+        "aircraft_family": "A321",
+        "sibt_utc": "2025-10-27 14:29:00+00:00",
+        "aibt_utc": "2025-10-27 14:31:48+00:00",
+        "sobt_utc": "2025-10-27 15:31:00+00:00",
+        "pax_out_est": 181,
+        "bags_in_est": 99,
+        "bags_out_est": 127,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 6.3
+        },
+        "milestone": "t4",
+        "minutes_since_in_block": 53.7,
+        "process_times_min": {
+          "deplaning_e": 20.4,
+          "unloading_e": 23.6,
+          "refueling_e": 53.2,
+          "loading_s": 29.2,
+          "boarding_s": 53.7
+        }
+      },
+      "expected_response": {
+        "milestone": "t4",
+        "remaining_min": {
+          "q10": 20.5,
+          "q50": 29.4,
+          "q90": 44.9
+        },
+        "tobt_local": "08:54",
+        "tobt_interval_local": [
+          "08:45",
+          "09:10"
+        ],
+        "psrt_local": "09:02",
+        "catboost_gh_min": 87.3,
+        "top_reasons": [
+          "minutes since in-block (+8.0 min)",
+          "boarding start (+6.0 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal",
+        "next_turn": "SEA-20251027T154842-N113AA",
+        "next_eibt_local": "08:48",
+        "conflict_probability": 1.0,
+        "lead_min": 23.2,
+        "alert": true
+      },
+      "text_view": "08:25 t4 (boarding started): handling ends about 08:54 (80%: 08:45 to 09:10); stand free about 09:02. Why: minutes since in-block (+8.0 min), boarding start (+6.0 min). Conflict with AA A321 due 08:48: probability 100%, ALERT with 23 min to act."
+    },
+    {
+      "request": {
+        "turn_id": "SEA-20251027T143148-N376AA",
+        "stand_id": "D01",
+        "airline": "AA",
+        "aircraft_family": "A321",
+        "sibt_utc": "2025-10-27 14:29:00+00:00",
+        "aibt_utc": "2025-10-27 14:31:48+00:00",
+        "sobt_utc": "2025-10-27 15:31:00+00:00",
+        "pax_out_est": 181,
+        "bags_in_est": 99,
+        "bags_out_est": 127,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 6.3
+        },
+        "milestone": "t5",
+        "minutes_since_in_block": 53.7,
+        "process_times_min": {
+          "deplaning_e": 20.4,
+          "unloading_e": 23.6,
+          "refueling_e": 53.2,
+          "loading_e": 50.8,
+          "boarding_s": 53.7
+        }
+      },
+      "expected_response": {
+        "milestone": "t5",
+        "remaining_min": {
+          "q10": 16.8,
+          "q50": 26.3,
+          "q90": 43.1
+        },
+        "tobt_local": "08:51",
+        "tobt_interval_local": [
+          "08:42",
+          "09:08"
+        ],
+        "psrt_local": "08:59",
+        "catboost_gh_min": 86.9,
+        "top_reasons": [
+          "boarding start (+13.0 min)",
+          "deplaning end (+4.8 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal",
+        "next_turn": "SEA-20251027T154842-N113AA",
+        "next_eibt_local": "08:48",
+        "conflict_probability": 0.98,
+        "lead_min": 23.2,
+        "alert": true
+      },
+      "text_view": "08:25 t5 (loading done): handling ends about 08:51 (80%: 08:42 to 09:08); stand free about 08:59. Why: boarding start (+13.0 min), deplaning end (+4.8 min). Conflict with AA A321 due 08:48: probability 98%, ALERT with 23 min to act."
+    }
+  ],
+  "first_alert": {
+    "milestone": "t1",
+    "probability": 0.8,
+    "lead_min": 53.3
+  },
+  "actual": {
+    "stand_release_local": "08:54",
+    "next_in_block_local": "08:48",
+    "slack_min": -11.1,
+    "conflict": true
+  }
+}

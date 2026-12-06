@@ -1,0 +1,313 @@
+{
+  "title": "Sensors drive the update: late fuel truck and an object left on the stand",
+  "turn": "SEA-20251027T202230-N293AS",
+  "context": "AS B737-800, stand N08, in-block 13:22, scheduled off-block 14:18. Disruptions: gse_late;fuel_late; object left on stand",
+  "steps": [
+    {
+      "request": {
+        "turn_id": "SEA-20251027T202230-N293AS",
+        "stand_id": "N08",
+        "airline": "AS",
+        "aircraft_family": "B737-800",
+        "sibt_utc": "2025-10-27 20:18:00+00:00",
+        "aibt_utc": "2025-10-27 20:22:30+00:00",
+        "sobt_utc": "2025-10-27 21:18:00+00:00",
+        "pax_out_est": 136,
+        "bags_in_est": 98,
+        "bags_out_est": 85,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 11.4
+        },
+        "milestone": "t0",
+        "minutes_since_in_block": 0.0,
+        "process_times_min": {}
+      },
+      "expected_response": {
+        "milestone": "t0",
+        "remaining_min": {
+          "q10": 44.5,
+          "q50": 57.5,
+          "q90": 73.0
+        },
+        "tobt_local": "14:20",
+        "tobt_interval_local": [
+          "14:06",
+          "14:35"
+        ],
+        "psrt_local": "14:27",
+        "catboost_gh_min": 56.5,
+        "top_reasons": [
+          "time to scheduled off-block (-4.4 min)",
+          "bags to unload (+1.0 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal"
+      },
+      "text_view": "13:22 t0 (in-block): handling ends about 14:20 (80%: 14:06 to 14:35); stand free about 14:27. Why: time to scheduled off-block (-4.4 min), bags to unload (+1.0 min)."
+    },
+    {
+      "request": {
+        "turn_id": "SEA-20251027T202230-N293AS",
+        "stand_id": "N08",
+        "airline": "AS",
+        "aircraft_family": "B737-800",
+        "sibt_utc": "2025-10-27 20:18:00+00:00",
+        "aibt_utc": "2025-10-27 20:22:30+00:00",
+        "sobt_utc": "2025-10-27 21:18:00+00:00",
+        "pax_out_est": 136,
+        "bags_in_est": 98,
+        "bags_out_est": 85,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 11.4
+        },
+        "milestone": "t1",
+        "minutes_since_in_block": 28.6,
+        "process_times_min": {
+          "deplaning_e": 9.5,
+          "unloading_e": 28.6
+        }
+      },
+      "expected_response": {
+        "milestone": "t1",
+        "remaining_min": {
+          "q10": 29.0,
+          "q50": 37.8,
+          "q90": 47.5
+        },
+        "tobt_local": "14:28",
+        "tobt_interval_local": [
+          "14:20",
+          "14:38"
+        ],
+        "psrt_local": "14:36",
+        "catboost_gh_min": 65.8,
+        "top_reasons": [
+          "minutes since in-block (+6.2 min)",
+          "unloading end (+5.2 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal"
+      },
+      "text_view": "13:51 t1 (deplaning and unloading done): handling ends about 14:28 (80%: 14:20 to 14:38); stand free about 14:36. Why: minutes since in-block (+6.2 min), unloading end (+5.2 min)."
+    },
+    {
+      "request": {
+        "turn_id": "SEA-20251027T202230-N293AS",
+        "stand_id": "N08",
+        "airline": "AS",
+        "aircraft_family": "B737-800",
+        "sibt_utc": "2025-10-27 20:18:00+00:00",
+        "aibt_utc": "2025-10-27 20:22:30+00:00",
+        "sobt_utc": "2025-10-27 21:18:00+00:00",
+        "pax_out_est": 136,
+        "bags_in_est": 98,
+        "bags_out_est": 85,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 11.4
+        },
+        "milestone": "t2",
+        "minutes_since_in_block": 37.1,
+        "process_times_min": {
+          "deplaning_e": 9.5,
+          "unloading_e": 28.6,
+          "refueling_s": 37.1
+        }
+      },
+      "expected_response": {
+        "milestone": "t2",
+        "remaining_min": {
+          "q10": 27.6,
+          "q50": 36.4,
+          "q90": 49.2
+        },
+        "tobt_local": "14:35",
+        "tobt_interval_local": [
+          "14:27",
+          "14:48"
+        ],
+        "psrt_local": "14:43",
+        "catboost_gh_min": 76.7,
+        "top_reasons": [
+          "minutes since in-block (+8.1 min)",
+          "refuelling start (+7.7 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal"
+      },
+      "text_view": "13:59 t2 (refuelling started): handling ends about 14:35 (80%: 14:27 to 14:48); stand free about 14:43. Why: minutes since in-block (+8.1 min), refuelling start (+7.7 min)."
+    },
+    {
+      "request": {
+        "turn_id": "SEA-20251027T202230-N293AS",
+        "stand_id": "N08",
+        "airline": "AS",
+        "aircraft_family": "B737-800",
+        "sibt_utc": "2025-10-27 20:18:00+00:00",
+        "aibt_utc": "2025-10-27 20:22:30+00:00",
+        "sobt_utc": "2025-10-27 21:18:00+00:00",
+        "pax_out_est": 136,
+        "bags_in_est": 98,
+        "bags_out_est": 85,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 11.4
+        },
+        "milestone": "t3",
+        "minutes_since_in_block": 52.6,
+        "process_times_min": {
+          "deplaning_e": 9.5,
+          "unloading_e": 28.6,
+          "refueling_e": 52.6,
+          "loading_s": 35.0
+        }
+      },
+      "expected_response": {
+        "milestone": "t3",
+        "remaining_min": {
+          "q10": 14.9,
+          "q50": 19.5,
+          "q90": 29.1
+        },
+        "tobt_local": "14:34",
+        "tobt_interval_local": [
+          "14:30",
+          "14:44"
+        ],
+        "psrt_local": "14:42",
+        "catboost_gh_min": 74.7,
+        "top_reasons": [
+          "minutes since in-block (+12.7 min)",
+          "refuelling end (+2.6 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal"
+      },
+      "text_view": "14:15 t3 (loading started, refuelling done): handling ends about 14:34 (80%: 14:30 to 14:44); stand free about 14:42. Why: minutes since in-block (+12.7 min), refuelling end (+2.6 min)."
+    },
+    {
+      "request": {
+        "turn_id": "SEA-20251027T202230-N293AS",
+        "stand_id": "N08",
+        "airline": "AS",
+        "aircraft_family": "B737-800",
+        "sibt_utc": "2025-10-27 20:18:00+00:00",
+        "aibt_utc": "2025-10-27 20:22:30+00:00",
+        "sobt_utc": "2025-10-27 21:18:00+00:00",
+        "pax_out_est": 136,
+        "bags_in_est": 98,
+        "bags_out_est": 85,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 11.4
+        },
+        "milestone": "t4",
+        "minutes_since_in_block": 53.5,
+        "process_times_min": {
+          "deplaning_e": 9.5,
+          "unloading_e": 28.6,
+          "refueling_e": 52.6,
+          "loading_s": 35.0,
+          "boarding_s": 53.5
+        }
+      },
+      "expected_response": {
+        "milestone": "t4",
+        "remaining_min": {
+          "q10": 14.9,
+          "q50": 21.0,
+          "q90": 27.4
+        },
+        "tobt_local": "14:37",
+        "tobt_interval_local": [
+          "14:30",
+          "14:43"
+        ],
+        "psrt_local": "14:44",
+        "catboost_gh_min": 75.5,
+        "top_reasons": [
+          "minutes since in-block (+8.2 min)",
+          "boarding start (+6.1 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal"
+      },
+      "text_view": "14:16 t4 (boarding started): handling ends about 14:37 (80%: 14:30 to 14:43); stand free about 14:44. Why: minutes since in-block (+8.2 min), boarding start (+6.1 min)."
+    },
+    {
+      "request": {
+        "turn_id": "SEA-20251027T202230-N293AS",
+        "stand_id": "N08",
+        "airline": "AS",
+        "aircraft_family": "B737-800",
+        "sibt_utc": "2025-10-27 20:18:00+00:00",
+        "aibt_utc": "2025-10-27 20:22:30+00:00",
+        "sobt_utc": "2025-10-27 21:18:00+00:00",
+        "pax_out_est": 136,
+        "bags_in_est": 98,
+        "bags_out_est": 85,
+        "weather": {
+          "bad_weather": false,
+          "surface": "wet",
+          "temp_c": 11.4
+        },
+        "milestone": "t5",
+        "minutes_since_in_block": 53.5,
+        "process_times_min": {
+          "deplaning_e": 9.5,
+          "unloading_e": 28.6,
+          "refueling_e": 52.6,
+          "loading_e": 48.3,
+          "boarding_s": 53.5
+        }
+      },
+      "expected_response": {
+        "milestone": "t5",
+        "remaining_min": {
+          "q10": 14.3,
+          "q50": 19.3,
+          "q90": 26.5
+        },
+        "tobt_local": "14:35",
+        "tobt_interval_local": [
+          "14:30",
+          "14:42"
+        ],
+        "psrt_local": "14:43",
+        "catboost_gh_min": 76.4,
+        "top_reasons": [
+          "boarding start (+12.6 min)",
+          "deplaning end (-2.3 min)"
+        ],
+        "model_version": "sample-v0.1-rehearsal"
+      },
+      "text_view": "14:16 t5 (loading done): handling ends about 14:35 (80%: 14:30 to 14:42); stand free about 14:43. Why: boarding start (+12.6 min), deplaning end (-2.3 min)."
+    }
+  ],
+  "sensor_events": [
+    {
+      "at_local": "13:59",
+      "source": "LiDAR",
+      "event": "fuel truck confirmed on stand (two 30 s bins in a row), 27 min after deplaning ended (usual: 0 to 3 min); true refuelling start 13:59"
+    },
+    {
+      "at_local": "14:33",
+      "source": "thermal + LiDAR",
+      "event": "warm object left on stand after push-back: stand not clear"
+    }
+  ],
+  "stand_clear_update": {
+    "pushback_local": "14:32",
+    "psrt_before_check_local": "14:36",
+    "psrt_after_object_detected_local": "14:43",
+    "added_min": 6.7,
+    "text_view": "Pushed back at 14:32, so the stand should be free about 14:36. Thermal and LiDAR then see a warm object left on stand N08: stand-free time moves to about 14:43 (+7 min). Send a ramp agent to clear it."
+  },
+  "actual": {
+    "handling_end_local": "14:30",
+    "off_block_local": "14:32",
+    "stand_release_local": "14:38"
+  }
+}

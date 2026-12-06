@@ -1,0 +1,19 @@
+{
+  "turns": 6028,
+  "milestone_rows": 36168,
+  "milestone_valid_rows": 34785,
+  "sensor_rows": 921463,
+  "stand_pairs": 5992,
+  "conflict_rate": 0.0666,
+  "stands": 36,
+  "weather_rows": 720,
+  "gh_time_median": 59.21,
+  "actual_turn_median": 66.595,
+  "sched_turn_median": 60.0,
+  "t4_before_gh_end_mean": 20.911373589913737,
+  "split_counts": {
+    "train": 4213,
+    "test": 932,
+    "validation": 883
+  }
+}

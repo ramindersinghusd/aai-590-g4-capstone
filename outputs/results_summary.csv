@@ -1,0 +1,14 @@
+,value
+T1 CatBoost test MAE t0 (min),7.298430357195797
+T1 CatBoost test MAE t4 (min),5.0827536156701525
+T1 CatBoost test MAE t5 (min),5.559289429301343
+T1 improvement t0 -> t5 (%),23.82897202245371
+T1 gain vs schedule rule at t4 (%),52.99855681949624
+T2 interval coverage range (%),77-81
+T3 PSRT MAE at t4 (min),5.165232717091572
+T4 conflict recall / precision,0.72 / 0.95
+T4 PR-AUC,0.9395478989203023
+T4 median warning (min),46.99
+"T5 APU F1 (thermal, test)",0.8108108108108109
+T5 LiDAR mIoU (test),0.9637472774097645
+GRU test MAE t4 (min),4.731622071683477

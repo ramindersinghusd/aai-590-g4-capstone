@@ -1,0 +1,18 @@
+{
+  "classes": {
+    "0": "unlabeled",
+    "1": "ground",
+    "2": "aircraft",
+    "3": "bridge",
+    "4": "fuel_truck",
+    "5": "belt_loader",
+    "6": "baggage_cart",
+    "7": "catering_truck",
+    "8": "tug",
+    "9": "person",
+    "10": "debris"
+  },
+  "point_format": "float32 x,y,z,intensity (metres, sensor frame, sensor at 0,0,8 m up)",
+  "label_format": "uint32 class id per point",
+  "sensor": "virtual 32-channel rotating LiDAR, 100 m range, 8 m mast"
+}

@@ -1,0 +1,132 @@
+table,field,dtype,known_at,real_or_synthetic,description
+turns,turn_id,str,key,synthetic,Unique turn id: SEA + in-block time (UTC) + tail number
+turns,split,str,key,synthetic,train / validation / test by date (chronological 70/15/15)
+turns,tail_number,str,t0,synthetic,Fake N-number of the aircraft
+turns,airline,str,t0,synthetic,Airline code
+turns,airline_type,str,t0,synthetic,legacy or low-cost
+turns,aircraft_family,str,t0,synthetic,Narrow-body family
+turns,seats,int64,t0,synthetic,Seats for this family
+turns,inbound_origin,str,t0,synthetic,Previous airport
+turns,outbound_dest,str,t0,synthetic,Next airport
+turns,stand_id,str,t0,synthetic,Stand from the schedule-based plan
+turns,sibt_utc,"datetime64[us, UTC]",t0,synthetic,"Scheduled in-block, UTC"
+turns,aibt_utc,"datetime64[ns, UTC]",t0,synthetic,"Actual in-block, UTC (start of ground handling, milestone t0)"
+turns,sobt_utc,"datetime64[us, UTC]",t0,synthetic,"Scheduled off-block, UTC"
+turns,aobt_utc,"datetime64[ns, UTC]",label,synthetic,"Actual off-block (push-back), UTC; never a feature"
+turns,stand_release_utc,"datetime64[ns, UTC]",label,synthetic,Stand free after push-back and stand clear; never a feature
+turns,sched_turn_min,int64,t0,synthetic,"SOBT minus SIBT, minutes"
+turns,inbound_arr_delay_min,float64,t0,synthetic,"AIBT minus SIBT, minutes"
+turns,pax_in_est,int64,t0,synthetic,Arriving passengers (seats x load factor)
+turns,pax_out_est,int64,t0,synthetic,Departing passengers
+turns,bags_in_est,int64,t0,synthetic,Bags to unload
+turns,bags_out_est,int64,t0,synthetic,Bags to load
+turns,hour_local,int32,t0,synthetic,Local hour of SOBT (Pacific)
+turns,weekday,int32,t0,synthetic,0 = Monday
+turns,month,int32,t0,synthetic,Month of SOBT
+turns,first_wave,bool,t0,synthetic,SOBT before 08:00 local
+turns,wx_temp_c,float64,t0,synthetic,"Temperature at AIBT, deg C"
+turns,wx_bad_weather,bool,t0,synthetic,"Rain, storm, snow or fog at AIBT"
+turns,wx_surface,str,t0,synthetic,dry or wet
+turns,wx_visibility_mi,float64,t0,synthetic,"Visibility at AIBT, statute miles"
+turns,wx_wind_kt,float64,t0,synthetic,"Wind at AIBT, knots"
+turns,network_delay_flag,bool,label,synthetic,Network delay held the departure (only known afterwards)
+turns,gh_time_min,float64,label,synthetic,"Ground-handling time: AIBT to bridge retracted, minutes (Volt et al. GH_time)"
+turns,actual_turn_min,float64,label,synthetic,"AOBT minus AIBT, minutes (includes waiting after handling)"
+milestones,turn_id,str,key,synthetic,Unique turn id: SEA + in-block time (UTC) + tail number
+milestones,milestone,str,key,synthetic,t0 to t5 (Volt et al. 2026 triggers)
+milestones,split,str,key,synthetic,train / validation / test by date (chronological 70/15/15)
+milestones,airline,str,t0,synthetic,Airline code
+milestones,airline_type,str,t0,synthetic,legacy or low-cost
+milestones,aircraft_family,str,t0,synthetic,Narrow-body family
+milestones,seats,int64,t0,synthetic,Seats for this family
+milestones,sched_turn_min,int64,t0,synthetic,"SOBT minus SIBT, minutes"
+milestones,inbound_arr_delay_min,float64,t0,synthetic,"AIBT minus SIBT, minutes"
+milestones,pax_in_est,int64,t0,synthetic,Arriving passengers (seats x load factor)
+milestones,pax_out_est,int64,t0,synthetic,Departing passengers
+milestones,bags_in_est,int64,t0,synthetic,Bags to unload
+milestones,bags_out_est,int64,t0,synthetic,Bags to load
+milestones,hour_local,int32,t0,synthetic,Local hour of SOBT (Pacific)
+milestones,weekday,int32,t0,synthetic,0 = Monday
+milestones,first_wave,bool,t0,synthetic,SOBT before 08:00 local
+milestones,wx_temp_c,float64,t0,synthetic,"Temperature at AIBT, deg C"
+milestones,wx_bad_weather,bool,t0,synthetic,"Rain, storm, snow or fog at AIBT"
+milestones,wx_surface,str,t0,synthetic,dry or wet
+milestones,milestone_min,float64,key,synthetic,"Time of this milestone, minutes from AIBT"
+milestones,milestone_valid,bool,key,synthetic,"False when the milestone came out of order; skip that row, as the paper does"
+milestones,deplaning_e,float64,per milestone,synthetic,Process time in minutes from AIBT; empty when not yet known at this milestone
+milestones,unloading_e,float64,per milestone,synthetic,Process time in minutes from AIBT; empty when not yet known at this milestone
+milestones,refueling_s,float64,per milestone,synthetic,Process time in minutes from AIBT; empty when not yet known at this milestone
+milestones,refueling_e,float64,per milestone,synthetic,Process time in minutes from AIBT; empty when not yet known at this milestone
+milestones,loading_s,float64,per milestone,synthetic,Process time in minutes from AIBT; empty when not yet known at this milestone
+milestones,loading_e,float64,per milestone,synthetic,Process time in minutes from AIBT; empty when not yet known at this milestone
+milestones,boarding_s,float64,per milestone,synthetic,Process time in minutes from AIBT; empty when not yet known at this milestone
+milestones,gh_time_min,float64,label,synthetic,"Total ground-handling time, minutes"
+milestones,remaining_gh_min,float64,label,synthetic,"Target: GH end minus milestone time, minutes"
+process_times_truth,turn_id,str,truth (never a feature),synthetic,Turn id
+process_times_truth,bridge_docked,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,deplaning_s,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,deplaning_e,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,unloading_s,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,unloading_e,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,cleaning_e,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,refueling_s,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,refueling_e,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,loading_s,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,loading_e,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,boarding_s,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,boarding_e,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,door_close,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,gh_end,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,aobt,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,stand_clear,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,object_left_on_stand,bool,truth (never a feature),synthetic,object left on stand
+process_times_truth,network_delay_min,float64,truth (never a feature),synthetic,"Simulator ground truth, minutes from AIBT"
+process_times_truth,disruptions,str,truth (never a feature),synthetic,disruptions
+stand_plan,turn_id,str,plan,synthetic,turn id
+stand_plan,stand_id,str,plan,synthetic,stand id
+stand_plan,concourse_group,str,plan,synthetic,concourse group
+stand_plan,sibt_utc,"datetime64[us, UTC]",plan,synthetic,sibt utc
+stand_plan,sobt_utc,"datetime64[us, UTC]",plan,synthetic,sobt utc
+stand_plan,planned_free_utc,"datetime64[us, UTC]",plan,synthetic,planned free utc
+stand_plan,planned_overlap,bool,plan,synthetic,planned overlap
+conflict_labels,turn_id,str,label,synthetic,Key or time field
+conflict_labels,next_turn_id,str,label,synthetic,Key or time field
+conflict_labels,stand_id,str,label,synthetic,Key or time field
+conflict_labels,stand_release_utc,"datetime64[ns, UTC]",label,synthetic,Key or time field
+conflict_labels,next_eibt_utc,"datetime64[ns, UTC]",label,synthetic,Key or time field
+conflict_labels,slack_min,float64,label,synthetic,Next EIBT minus 5 min minus stand release; negative = conflict
+conflict_labels,conflict,bool,label,synthetic,True when the stand is not free in time for the next arrival
+conflict_labels,split,str,label,synthetic,Key or time field
+sensor_stream,turn_id,str,as observed,synthetic,Key or quality field
+sensor_stream,stand_id,str,as observed,synthetic,Key or quality field
+sensor_stream,ts_utc,"datetime64[ns, UTC]",as observed,synthetic,Key or quality field
+sensor_stream,bin_idx,int64,as observed,synthetic,Key or quality field
+sensor_stream,lidar_aircraft_present,bool,as observed,synthetic,"LiDAR-derived (synthetic, with noise)"
+sensor_stream,lidar_bridge_docked,bool,as observed,synthetic,"LiDAR-derived (synthetic, with noise)"
+sensor_stream,lidar_n_fuel_truck,int64,as observed,synthetic,"LiDAR-derived (synthetic, with noise)"
+sensor_stream,lidar_n_belt_loader,int64,as observed,synthetic,"LiDAR-derived (synthetic, with noise)"
+sensor_stream,lidar_n_baggage_cart,int64,as observed,synthetic,"LiDAR-derived (synthetic, with noise)"
+sensor_stream,lidar_n_catering_truck,int64,as observed,synthetic,"LiDAR-derived (synthetic, with noise)"
+sensor_stream,lidar_n_tug,int64,as observed,synthetic,"LiDAR-derived (synthetic, with noise)"
+sensor_stream,lidar_n_person,int64,as observed,synthetic,"LiDAR-derived (synthetic, with noise)"
+sensor_stream,lidar_occupancy_pct,float64,as observed,synthetic,"LiDAR-derived (synthetic, with noise)"
+sensor_stream,lidar_point_count,int64,as observed,synthetic,"LiDAR-derived (synthetic, with noise)"
+sensor_stream,thermal_apu_plume_c,float64,as observed,synthetic,"Thermal-derived, deg C or flag (synthetic, with noise)"
+sensor_stream,thermal_brake_max_c,float64,as observed,synthetic,"Thermal-derived, deg C or flag (synthetic, with noise)"
+sensor_stream,thermal_engine_max_c,float64,as observed,synthetic,"Thermal-derived, deg C or flag (synthetic, with noise)"
+sensor_stream,thermal_warm_object_on_stand,bool,as observed,synthetic,"Thermal-derived, deg C or flag (synthetic, with noise)"
+sensor_stream,lidar_quality,float64,as observed,synthetic,"LiDAR-derived (synthetic, with noise)"
+sensor_stream,thermal_quality,float64,as observed,synthetic,"Thermal-derived, deg C or flag (synthetic, with noise)"
+sensor_stream,rain_attenuation,float64,as observed,synthetic,Key or quality field
+weather_hourly,valid_utc,"datetime64[us, UTC]",t0,synthetic,valid utc
+weather_hourly,station,str,t0,synthetic,station
+weather_hourly,temp_c,float64,t0,synthetic,temp c
+weather_hourly,wind_kt,float64,t0,synthetic,wind kt
+weather_hourly,visibility_mi,float64,t0,synthetic,visibility mi
+weather_hourly,precip_1h_in,float64,t0,synthetic,precip 1h in
+weather_hourly,wxcodes,str,t0,synthetic,wxcodes
+weather_hourly,rain,bool,t0,synthetic,rain
+weather_hourly,fog,bool,t0,synthetic,fog
+weather_hourly,thunderstorm,bool,t0,synthetic,thunderstorm
+weather_hourly,bad_weather,bool,t0,synthetic,bad weather
+weather_hourly,surface,str,t0,synthetic,surface
